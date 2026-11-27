@@ -6,7 +6,7 @@ from openg2p_partner_management_api.config import CatalogueSource, Settings
 from openg2p_partner_management_api.services import CatalogueService
 
 SCOPES_URL = "http://farmer-registry-partner-api/partner/data_scopes"
-USE_CASES_URL = "http://agri-composite-api/composite/v1/use-cases"
+USE_CASES_URL = "http://composite-api/composite/v1/use-cases"
 FARMER = "farmer_registry"
 
 SCOPES_BODY = {
