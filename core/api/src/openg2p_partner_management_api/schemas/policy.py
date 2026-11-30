@@ -161,7 +161,7 @@ class PolicyInput(BaseModel):
     allow_partner_consents: bool = False
     # True = the partner may collect consents by assisted confirmation (one
     # 'I agree' tick after the subject's national-ID login).
-    allow_assisted_confirmation: bool = False
+    allow_assisted_confirmation: bool = True  # on by default (for now): scenario 0 needs only the CM's install switch
 
     _blank = field_validator("data_controller", "use_case", mode="before")(_blank_key)
 

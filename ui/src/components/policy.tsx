@@ -41,7 +41,9 @@ export const emptyPolicy = (kind: PolicyRow["kind"] = "registry"): PolicyRow => 
   max_fetch_frequency: "",
   data_life: "",
   allow_partner_consents: false,
-  allow_assisted_confirmation: false,
+  // On by default (for now): the partner portal then offers the subject's
+  // 'I agree' tick wherever the Consent Manager's install allows it.
+  allow_assisted_confirmation: true,
 });
 
 const splitList = (v: string) =>
@@ -369,7 +371,10 @@ export function PolicyEditor({
             May present its own signed consents
           </label>
           <p className="text-xs mt-1 text-[color:var(--color-text-muted)]">
-            The Consent Manager cannot verify the farmer agreed; only the partner&apos;s signature.
+            For a partner that takes consent in its own system: it signs each consent with its own
+            key and sends it with the request, instead of using a consent from the partner portal.
+            The Consent Manager checks the partner&apos;s signature but cannot verify the farmer
+            agreed. Leave off unless the partner signs consents itself.
           </p>
         </div>
         <div>
@@ -383,7 +388,8 @@ export function PolicyEditor({
           </label>
           <p className="text-xs mt-1 text-[color:var(--color-text-muted)]">
             After the subject&apos;s national-ID login, one &apos;I agree&apos; tick in the partner
-            portal instead of a signed form and an approver. The weakest proof.
+            portal makes the consent active, with the signed form kept but not checked by an
+            approver. On by default.
           </p>
         </div>
     </>
@@ -391,7 +397,7 @@ export function PolicyEditor({
   const hasLimits = Boolean(
     row.subject_id_types.trim() || row.max_validity_duration.trim() ||
       row.data_life.trim() || row.max_fetch_frequency.trim() || row.allow_partner_consents ||
-      row.allow_assisted_confirmation || row.fetch_type !== "oneshot",
+      !row.allow_assisted_confirmation || row.fetch_type !== "oneshot",
   );
 
   return (

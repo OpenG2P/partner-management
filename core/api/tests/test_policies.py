@@ -98,7 +98,7 @@ def test_onboarding_activates_policies(client, bank):
     assert farmer["allowed_signing_algs"] == ["EdDSA", "ES256"]
     assert farmer["fetch_type"] == "oneshot"
     assert farmer["allow_partner_consents"] is False
-    assert farmer["allow_assisted_confirmation"] is False
+    assert farmer["allow_assisted_confirmation"] is True  # on by default
     assert farmer["version"] == 1 and farmer["effective_from"]
     # The version's id, as the staff API lists it.
     staff = client.get(f"/partners/{bank}/policies").json()
