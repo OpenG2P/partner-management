@@ -14,7 +14,7 @@ global:
 
   # --- Hostnames ---
   staffPortalUiHostname: 'partner-management.{{ .Values.global.namespace | default .Release.Namespace }}.openg2p.org'
-  staffPortalApiHostname: 'partner-management-staff-portal-api.{{ .Values.global.namespace | default .Release.Namespace }}.openg2p.org'
+  staffPortalApiHostname: 'partner-management-staff-api.{{ .Values.global.namespace | default .Release.Namespace }}.openg2p.org'
   partnerApiHostname: 'partner-management-partner-api.{{ .Values.global.namespace | default .Release.Namespace }}.openg2p.org'
 
   # --- Keycloak (per-namespace commons layer; staff realm) ---

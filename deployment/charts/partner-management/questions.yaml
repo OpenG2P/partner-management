@@ -9,7 +9,7 @@ questions:
   label: Staff Portal UI Hostname
   group: General
 - variable: global.staffPortalApiHostname
-  description: Hostname for the staff-portal-api (staff/admin backend)
+  description: Hostname of the staff API (partner-management-staff-api.<domain>)
   type: string
   label: Staff Portal API Hostname
   group: General
