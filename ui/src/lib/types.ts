@@ -97,7 +97,7 @@ export interface PolicyInput {
   // The partner may present consents it collected and signed itself.
   allow_partner_consents: boolean;
   // The partner may collect consents by assisted confirmation: after the
-  // subject's national-ID login, one 'I agree' tick in the partner portal.
+  // subject's national-ID login, one 'I agree' tick in the Partner Consent Portal.
   allow_assisted_confirmation: boolean;
 }
 

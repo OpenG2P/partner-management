@@ -135,7 +135,7 @@ class PolicyInput(BaseModel):
     - ``allow_partner_consents``: true lets the partner present consents it
       collected and signed itself (default false).
     - ``allow_assisted_confirmation``: true lets the partner collect consents by
-      assisted confirmation in the Consent Manager's partner portal: after the
+      assisted confirmation in the Consent Manager's Partner Consent Portal: after the
       subject's national-ID login, one 'I agree' tick instead of a signed form
       and a Consent Approver (default false).
     Lists are trimmed, blanks and duplicates dropped.

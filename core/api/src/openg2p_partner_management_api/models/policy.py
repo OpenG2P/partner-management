@@ -69,7 +69,7 @@ class PartnerPolicy(BaseModelWithId):
     # (the Consent Manager then accepts them; it cannot verify the subject agreed).
     allow_partner_consents: Mapped[bool] = mapped_column(Boolean, default=False)
     # True = the partner may collect consents by assisted confirmation in the
-    # Consent Manager's partner portal: after the subject's national-ID login,
+    # Consent Manager's Partner Consent Portal: after the subject's national-ID login,
     # one 'I agree' tick instead of a signed form and a Consent Approver.
     allow_assisted_confirmation: Mapped[bool] = mapped_column(Boolean, default=True)
 

@@ -41,7 +41,7 @@ export const emptyPolicy = (kind: PolicyRow["kind"] = "registry"): PolicyRow => 
   max_fetch_frequency: "",
   data_life: "",
   allow_partner_consents: false,
-  // On by default (for now): the partner portal then offers the subject's
+  // On by default (for now): the Partner Consent Portal then offers the subject's
   // 'I agree' tick wherever the Consent Manager's install allows it.
   allow_assisted_confirmation: true,
 });
@@ -372,7 +372,7 @@ export function PolicyEditor({
           </label>
           <p className="text-xs mt-1 text-[color:var(--color-text-muted)]">
             For a partner that takes consent in its own system: it signs each consent with its own
-            key and sends it with the request, instead of using a consent from the partner portal.
+            key and sends it with the request, instead of using a consent from the Partner Consent Portal.
             The Consent Manager checks the partner&apos;s signature but cannot verify the farmer
             agreed. Leave off unless the partner signs consents itself.
           </p>
