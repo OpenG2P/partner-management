@@ -246,7 +246,7 @@ staffPortalApi:
   # are. Values are templated. May also be a YAML/JSON string. Example:
   # bootstrapPartners:
   #   - partnerId: PARTNER_AGRI_COMPOSITE
-  #     jwksUrl: https://agri-composite.agrix.example.org/.well-known/jwks.json
+  #     jwksUrl: https://agri-composite-partner-api.agrix.example.org/.well-known/jwks.json
   #     name: Data Sharing Gateway
   bootstrapPartners: []
 
