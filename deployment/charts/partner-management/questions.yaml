@@ -84,7 +84,7 @@ questions:
 # ------------------------ Catalogue sources ------------------------
 - variable: staffPortalApi.catalogueSources
   description: |-
-    Where policy forms get their choices, as a YAML (or JSON) list. Leave empty for free-text scopes and use cases. Each entry: kind (scopes | use_cases), url, label, and for scopes data_controller (the policy's data controller). A scopes url is the registry partner API's /partner/data_scopes and needs that registry's "Allow Unsigned Read of Data Scope Catalogue" on; a use_cases url is the Composite's /composite/v1/use-cases. Example:
+    Where policy forms get their choices, as a YAML (or JSON) list. Leave empty for free-text scopes and use cases. Each entry: kind (scopes | use_cases), url, label, and for scopes data_controller (the policy's data controller). A scopes url is the registry partner API's /partner/data_scopes, read without a signature (registries serve it for this; an older registry needs its "Allow Unsigned Read of Data Scope Catalogue" on); a use_cases url is the Composite's /composite/v1/use-cases. Example:
     - kind: scopes
       data_controller: farmer_registry
       url: http://farmer-registry-partner-api/partner/data_scopes

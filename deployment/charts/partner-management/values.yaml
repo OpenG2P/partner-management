@@ -224,7 +224,8 @@ staffPortalApi:
   # against. Empty = free-text scopes / use cases, no checks. Each entry:
   #   kind: scopes | use_cases
   #   url: unsigned GET (scopes: <registry partner API>/partner/data_scopes, which
-  #        needs the registry's unsigned catalogue read on; use_cases: the
+  #        registries serve for this; an older registry needs its unsigned
+  #        catalogue read switched on; use_cases: the
   #        Composite's /composite/v1/use-cases)
   #   data_controller: the policy's data controller (scopes only, required)
   #   label: shown in the staff UI
