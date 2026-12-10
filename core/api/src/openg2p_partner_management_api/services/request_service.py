@@ -271,7 +271,7 @@ class RequestService(BaseService):
         warnings += self._signing_alg_warnings(
             data.policies, active_algs, "the partner's active keys' algorithms"
         )
-        async with _sm()() as session:
+        async with get_async_session_maker()() as session:
             await self.policies.check_proposal(
                 session, data.partner_id, data.policies, data.revoke
             )
