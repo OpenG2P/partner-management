@@ -1,11 +1,23 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import Annotated, List, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 from ..models import IDENTIFIER_PATTERN
 from .key import KeyInput, blank_to_none
 from .policy import PolicyInput, PolicyRef, check_distinct_keys
+
+# Trimmed before the length check, so whitespace alone counts as empty.
+RequiredText = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)
+]
 
 
 def _check_jwks_url(value):
@@ -21,8 +33,8 @@ def _check_jwks_url(value):
 class OnboardingRequestCreate(BaseModel):
     """Onboard a new partner and its initial public key(s)."""
 
-    partner_id: str = Field(..., min_length=1, max_length=255, pattern=IDENTIFIER_PATTERN)
-    name: str = Field(..., min_length=1, max_length=255)
+    partner_id: RequiredText = Field(..., pattern=IDENTIFIER_PATTERN)
+    name: RequiredText
     org_name: Optional[str] = Field(default=None, max_length=255)
     description: Optional[str] = Field(
         default=None, description="Free-text description of the onboarding request"
@@ -56,7 +68,7 @@ class OnboardingRequestCreate(BaseModel):
 class KeyUpdateRequestCreate(BaseModel):
     """File a key rotation / update request for an existing partner."""
 
-    partner_id: str = Field(..., min_length=1, max_length=255)
+    partner_id: RequiredText
     description: Optional[str] = Field(
         default=None, description="Why the keys are changing (e.g. scheduled rotation)"
     )
@@ -78,7 +90,7 @@ class PolicyRequestCreate(BaseModel):
     has its active policy revoked.
     """
 
-    partner_id: str = Field(..., min_length=1, max_length=255)
+    partner_id: RequiredText
     description: Optional[str] = Field(
         default=None, description="Why the policy is changing"
     )

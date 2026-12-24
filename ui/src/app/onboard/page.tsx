@@ -54,6 +54,8 @@ function OnboardForm() {
   const [policies, setPolicies] = useState<PolicyRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Missing required fields are only pointed out after a first submit.
+  const [submitted, setSubmitted] = useState(false);
 
   const isUpdate = mode === "key-update";
 
@@ -76,8 +78,10 @@ function OnboardForm() {
   }, [isUpdate, partnerId]);
   const revocable = loadedKeys.partnerId === partnerId ? loadedKeys.keys : [];
 
+  const partnerIdMissing = !partnerId.trim();
+  const nameMissing = !isUpdate && !name.trim();
   const partnerIdInvalid =
-    !isUpdate && partnerId !== "" && !matchesIdentifier(meta, partnerId);
+    !isUpdate && !partnerIdMissing && !matchesIdentifier(meta, partnerId.trim());
   const invalidKid = keys.some((k) => k.kid.trim() && !matchesIdentifier(meta, k.kid.trim()));
   // Algorithms of the keys proposed here (chosen, or detected from the key), to
   // pre-fill policies' signing algorithms. undefined while any key is unknown.
@@ -104,8 +108,10 @@ function OnboardForm() {
   }
 
   async function submit() {
-    setBusy(true);
+    setSubmitted(true);
     setError(null);
+    if (partnerIdMissing || nameMissing) return;
+    setBusy(true);
     try {
       const cleanKeys = keys
         .filter((k) => k.public_key.trim())
@@ -186,7 +192,7 @@ function OnboardForm() {
                 disabled={isUpdate}
                 onChange={(e) => setPartnerId(e.target.value)}
                 placeholder="e.g. PARTNER_G2P_BRIDGE"
-                aria-invalid={partnerIdInvalid}
+                aria-invalid={partnerIdInvalid || (submitted && partnerIdMissing)}
               />
               {!isUpdate && (
                 <p
@@ -201,6 +207,9 @@ function OnboardForm() {
               )}
             </>
           )}
+          {submitted && partnerIdMissing && (
+            <p className="text-xs mt-1 text-[color:var(--color-danger)]">Partner ID is required.</p>
+          )}
         </div>
 
         {!isUpdate && (
@@ -211,7 +220,11 @@ function OnboardForm() {
                 className="field-input"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                aria-invalid={submitted && nameMissing}
               />
+              {submitted && nameMissing && (
+                <p className="text-xs mt-1 text-[color:var(--color-danger)]">Name is required.</p>
+              )}
             </div>
             <div>
               <label className="field-label">Organisation</label>
@@ -406,7 +419,7 @@ function OnboardForm() {
         <div className="flex gap-3 pt-2">
           <button
             className="btn-primary"
-            disabled={busy || !partnerId || partnerIdInvalid || invalidKid || invalidPolicy}
+            disabled={busy || partnerIdInvalid || invalidKid || invalidPolicy}
             onClick={submit}
           >
             {busy ? "Submitting…" : "Submit request"}
