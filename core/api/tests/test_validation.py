@@ -74,6 +74,30 @@ def test_partner_id_and_kid_format(client, keys):
     assert _onboard(client, keys, "PARTNER-ok.v1:x").status_code == 200
 
 
+def test_required_text_is_trimmed_and_not_blank(client, keys):
+    def onboard(**over):
+        body = {"partner_id": "PARTNER_TRIM", "name": "Trim", "keys": [{"public_key": keys["ec"]}]}
+        return client.post("/partners/requests/onboarding", json={**body, **over})
+
+    for blank in ["", "   ", "\t\n"]:
+        assert _invalid(onboard(partner_id=blank)), repr(blank)
+        assert _invalid(onboard(name=blank)), repr(blank)
+        for path in ("key-update", "policy"):
+            r = client.post(f"/partners/requests/{path}", json={"partner_id": blank})
+            assert _invalid(r) and "at least 1 character" in r.text, (path, blank)
+
+    r = onboard(partner_id="  PARTNER_TRIM ", name=" Trim Ltd  ")
+    assert r.status_code == 200, r.text
+    assert (r.json()["partner_id"], r.json()["name"]) == ("PARTNER_TRIM", "Trim Ltd")
+    client.post(f"/partners/requests/{r.json()['id']}/approve", json={})
+    r = client.post(
+        "/partners/requests/key-update",
+        json={"partner_id": " PARTNER_TRIM ", "keys": [{"public_key": keys["ed"]}]},
+    )
+    assert r.status_code == 200, r.text
+    assert r.json()["partner_id"] == "PARTNER_TRIM"
+
+
 def test_jwks_url_must_be_http(client, keys):
     body = {"partner_id": "PARTNER_JWKS", "name": "J", "keys": [{"public_key": keys["ed"]}]}
     r = client.post("/partners/requests/onboarding", json={**body, "jwks_url": "ftp://x/jwks"})
